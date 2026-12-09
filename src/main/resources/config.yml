@@ -1,0 +1,489 @@
+# OmniAscension Configuration (Paper / Folia 1.21+)
+
+modules:
+  insignia: true
+  blood-pacts: true
+  relics: true
+  stat-tomes: true
+  loadouts: true
+
+autosave-interval-seconds: 120
+
+update-checker:
+  enabled: true
+  modrinth-slug: "omniascension"
+  spigot-resource-id: 0
+  notify-ops-on-join: true
+
+insignia:
+  max-slots: 3
+  entries:
+    slayer_crest:
+      display-name: "&6Slayer Crest"
+      icon: "IRON_SWORD"
+      milestone-type: "MOB_KILLS"
+      milestone-target: 25
+      lore:
+        - "&7Earned by slaying hostile mobs."
+        - "&f+2.0 Attack Damage"
+      bonuses:
+        - attribute: "attack_damage"
+          amount: 2.0
+          operation: "ADD_NUMBER"
+    vanguard_emblem:
+      display-name: "&bVanguard Emblem"
+      icon: "SHIELD"
+      milestone-type: "MOB_KILLS"
+      milestone-target: 100
+      lore:
+        - "&7Awarded to seasoned defenders."
+        - "&f+4.0 Max Health, +2.0 Armor"
+      bonuses:
+        - attribute: "max_health"
+          amount: 4.0
+          operation: "ADD_NUMBER"
+        - attribute: "armor"
+          amount: 2.0
+          operation: "ADD_NUMBER"
+    duelist_seal:
+      display-name: "&cDuelist Seal"
+      icon: "DIAMOND_SWORD"
+      milestone-type: "PLAYER_KILLS"
+      milestone-target: 5
+      lore:
+        - "&7Forged through player victories."
+        - "&f+8% Movement Speed, +1.5 Attack Damage"
+      bonuses:
+        - attribute: "movement_speed"
+          amount: 0.08
+          operation: "ADD_SCALAR"
+        - attribute: "attack_damage"
+          amount: 1.5
+          operation: "ADD_NUMBER"
+    veteran_mark:
+      display-name: "&aVeteran Mark"
+      icon: "CLOCK"
+      milestone-type: "PLAYTIME_MINUTES"
+      milestone-target: 60
+      lore:
+        - "&7Unlocked after 60 minutes of active play."
+        - "&f+2.0 Max Health, +10% Attack Speed"
+      bonuses:
+        - attribute: "max_health"
+          amount: 2.0
+          operation: "ADD_NUMBER"
+        - attribute: "attack_speed"
+          amount: 0.10
+          operation: "ADD_SCALAR"
+    ascendant_sigil:
+      display-name: "&dAscendant Sigil"
+      icon: "NETHER_STAR"
+      milestone-type: "MANUAL"
+      milestone-target: 1
+      lore:
+        - "&7Granted for special progression feats."
+        - "&f+3.0 Attack Damage, +4.0 Max Health"
+      bonuses:
+        - attribute: "attack_damage"
+          amount: 3.0
+          operation: "ADD_NUMBER"
+        - attribute: "max_health"
+          amount: 4.0
+          operation: "ADD_NUMBER"
+
+blood-pacts:
+  switch-cooldown-seconds: 30
+  pacts:
+    crimson_edge:
+      display-name: "&cCrimson Edge Pact"
+      icon: "REDSTONE"
+      max-health-penalty: 4.0
+      melee-damage-bonus: 3.5
+      lifesteal-percent: 0.12
+      movement-speed-bonus: 0.04
+      lore:
+        - "&cSacrifice: &f-4.0 Max Health"
+        - "&aGain: &f+3.5 Melee Damage, 12% Lifesteal"
+        - "&aGain: &f+4% Movement Speed"
+    reaper_vow:
+      display-name: "&4Reaper Vow"
+      icon: "NETHERITE_SWORD"
+      max-health-penalty: 8.0
+      melee-damage-bonus: 6.5
+      lifesteal-percent: 0.20
+      movement-speed-bonus: 0.08
+      lore:
+        - "&cSacrifice: &f-8.0 Max Health"
+        - "&aGain: &f+6.5 Melee Damage, 20% Lifesteal"
+        - "&aGain: &f+8% Movement Speed"
+    phantom_stride:
+      display-name: "&5Phantom Stride Pact"
+      icon: "FEATHER"
+      max-health-penalty: 6.0
+      melee-damage-bonus: 2.5
+      lifesteal-percent: 0.08
+      movement-speed-bonus: 0.18
+      lore:
+        - "&cSacrifice: &f-6.0 Max Health"
+        - "&aGain: &f+2.5 Melee Damage, 8% Lifesteal"
+        - "&aGain: &f+18% Movement Speed"
+
+relics:
+  demo-relic-id: "windstep_charm"
+  entries:
+    windstep_charm:
+      display-name: "&bWindstep Charm"
+      material: "FEATHER"
+      ability: "DASH"
+      max-charges: 5
+      recharge-on-kill: 1
+      cooldown-seconds: 4
+      power: 1.65
+      radius: 0.0
+      heal-amount: 0.0
+      sound: "ENTITY_BREEZE_JUMP"
+      particle: "CLOUD"
+      lore:
+        - "&7Right-click to dash forward."
+        - "&7Charges: &f%charges%&7/&f%max_charges%"
+        - "&7Cooldown: &f%cooldown%s &7| Recharge on kill: &f+%recharge%"
+    earthbreaker_totem:
+      display-name: "&6Earthbreaker Totem"
+      material: "HEAVY_CORE"
+      ability: "GROUND_SLAM"
+      max-charges: 4
+      recharge-on-kill: 1
+      cooldown-seconds: 8
+      power: 7.0
+      radius: 5.0
+      heal-amount: 0.0
+      sound: "ENTITY_IRON_GOLEM_ATTACK"
+      particle: "EXPLOSION"
+      lore:
+        - "&7Right-click to slam nearby foes."
+        - "&7Damage: &f%power% &7| Radius: &f%radius%m"
+        - "&7Charges: &f%charges%&7/&f%max_charges%"
+        - "&7Cooldown: &f%cooldown%s"
+    lifebloom_chalice:
+      display-name: "&aLifebloom Chalice"
+      material: "GOLDEN_APPLE"
+      ability: "HEAL"
+      max-charges: 3
+      recharge-on-kill: 1
+      cooldown-seconds: 10
+      power: 0.0
+      radius: 0.0
+      heal-amount: 8.0
+      sound: "ENTITY_PLAYER_LEVELUP"
+      particle: "HEART"
+      lore:
+        - "&7Right-click to restore health."
+        - "&7Heal: &f+%heal% HP"
+        - "&7Charges: &f%charges%&7/&f%max_charges%"
+        - "&7Cooldown: &f%cooldown%s"
+    skyvault_crest:
+      display-name: "&eSkyvault Crest"
+      material: "WIND_CHARGE"
+      ability: "LEAP"
+      max-charges: 4
+      recharge-on-kill: 1
+      cooldown-seconds: 6
+      power: 1.5
+      radius: 0.0
+      heal-amount: 0.0
+      sound: "ENTITY_WIND_CHARGE_WIND_BURST"
+      particle: "SWEEP_ATTACK"
+      lore:
+        - "&7Right-click to launch upward safely."
+        - "&7Charges: &f%charges%&7/&f%max_charges%"
+        - "&7Cooldown: &f%cooldown%s"
+
+stat-tomes:
+  demo-tome-id: "tome_vitality"
+  entries:
+    tome_vitality:
+      display-name: "&cTome of Vitality"
+      material: "BOOK"
+      stat-key: "vitality"
+      attribute: "max_health"
+      amount: 1.0
+      cap: 10.0
+      operation: "ADD_NUMBER"
+      sound: "ENTITY_PLAYER_LEVELUP"
+      particle: "HEART"
+      lore:
+        - "&7Right-click to permanently increase max health."
+        - "&f+%amount% Max Health &7(Cap: &f+%cap%&7)"
+    tome_might:
+      display-name: "&6Tome of Might"
+      material: "ENCHANTED_BOOK"
+      stat-key: "might"
+      attribute: "attack_damage"
+      amount: 0.5
+      cap: 5.0
+      operation: "ADD_NUMBER"
+      sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+      particle: "CRIT"
+      lore:
+        - "&7Right-click to permanently increase attack damage."
+        - "&f+%amount% Attack Damage &7(Cap: &f+%cap%&7)"
+    tome_agility:
+      display-name: "&bTome of Agility"
+      material: "WRITABLE_BOOK"
+      stat-key: "agility"
+      attribute: "movement_speed"
+      amount: 0.02
+      cap: 0.16
+      operation: "ADD_SCALAR"
+      sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+      particle: "CLOUD"
+      lore:
+        - "&7Right-click to permanently increase movement speed."
+        - "&f+%amount% Speed Scalar &7(Cap: &f+%cap%&7)"
+    tome_fortitude:
+      display-name: "&7Tome of Fortitude"
+      material: "KNOWLEDGE_BOOK"
+      stat-key: "fortitude"
+      attribute: "armor"
+      amount: 0.5
+      cap: 6.0
+      operation: "ADD_NUMBER"
+      sound: "ITEM_ARMOR_EQUIP_IRON"
+      particle: "ENCHANT"
+      lore:
+        - "&7Right-click to permanently increase armor."
+        - "&f+%amount% Armor &7(Cap: &f+%cap%&7)"
+
+loadouts:
+  max-slots: 5
+  swap-cooldown-seconds: 5
+  combat-lock-seconds: 8
+  slot-icons:
+    - "IRON_CHESTPLATE"
+    - "DIAMOND_CHESTPLATE"
+    - "NETHERITE_CHESTPLATE"
+    - "GOLDEN_CHESTPLATE"
+    - "CHAINMAIL_CHESTPLATE"
+
+gui:
+  filler-material: "GRAY_STAINED_GLASS_PANE"
+  state-enabled: "&aENABLED"
+  state-disabled: "&cDISABLED"
+  hub:
+    title: "&8OmniAscension - Character Build Hub"
+    size: 27
+    buttons:
+      insignia:
+        slot: 10
+        material: "NETHER_STAR"
+        name: "&6Insignia Slots"
+        lore:
+          - "&7Equip milestone-unlocked passive emblems."
+          - "&7Equipped: &f%equipped%&7/&f%max_slots% &7| Unlocked: &f%unlocked%"
+          - "&eClick to manage insignia"
+      blood-pacts:
+        slot: 11
+        material: "REDSTONE"
+        name: "&cBlood Pact Altar"
+        lore:
+          - "&7Trade max health for offense and lifesteal."
+          - "&7Active Pact: &f%active_pact%"
+          - "&eClick to open altar"
+      relics:
+        slot: 13
+        material: "BLAZE_POWDER"
+        name: "&bRelic Armory"
+        lore:
+          - "&7Inspect active-ability relics and cooldowns."
+          - "&7Configured Relics: &f%relic_count%"
+          - "&eClick to inspect armory"
+      stat-tomes:
+        slot: 15
+        material: "ENCHANTED_BOOK"
+        name: "&aStat Tome Ledger"
+        lore:
+          - "&7Review permanent stat tome progression."
+          - "&7Tomes Consumed: &f%tome_total%"
+          - "&eClick to view ledger"
+      loadouts:
+        slot: 16
+        material: "ARMOR_STAND"
+        name: "&e1-Click Loadouts"
+        lore:
+          - "&7Save and swap 41-slot lossless gear presets."
+          - "&7Saved Presets: &f%loadout_count%&7/&f%max_loadouts%"
+          - "&eClick to manage loadouts"
+      admin-shortcut:
+        slot: 22
+        material: "COMPARATOR"
+        name: "&dAdmin Controls"
+        lore:
+          - "&7Toggle modules, grant demo items, and reload."
+          - "&eClick to open admin panel"
+      close:
+        slot: 26
+        material: "BARRIER"
+        name: "&cClose"
+        lore:
+          - "&7Close this menu."
+  insignia-menu:
+    title: "&8Insignia Slots (%equipped%/%max_slots%)"
+    size: 27
+    content-slots: [10, 11, 12, 13, 14, 15, 16]
+    back-slot: 22
+    status-equipped: "&aEQUIPPED &7(Click to unequip)"
+    status-unlocked: "&eUNLOCKED &7(Click to equip)"
+    status-locked: "&cLOCKED &7(Progress: %progress%/%target%)"
+  blood-pact-menu:
+    title: "&8Blood Pact Altar"
+    size: 27
+    content-slots: [11, 13, 15]
+    revoke-slot: 20
+    revoke-material: "MILK_BUCKET"
+    revoke-name: "&fRevoke Active Pact"
+    revoke-lore:
+      - "&7Remove your current Blood Pact and restore max health."
+    back-slot: 22
+    status-active: "&aACTIVE PACT"
+    status-available: "&eClick to bind this pact"
+  relic-menu:
+    title: "&8Relic Armory"
+    size: 27
+    content-slots: [10, 12, 14, 16]
+    back-slot: 22
+    admin-hint: "&dAdmin: Click to claim a demo copy"
+  stat-tome-menu:
+    title: "&8Stat Tome Ledger"
+    size: 27
+    content-slots: [10, 12, 14, 16]
+    back-slot: 22
+    entry-lore:
+      - "&7Attribute: &f%attribute%"
+      - "&7Current Bonus: &a+%current% &7/ &f+%cap%"
+      - "&7Tomes Consumed: &f%count%"
+  loadout-menu:
+    title: "&81-Click Gear Loadouts"
+    size: 27
+    content-slots: [11, 12, 13, 14, 15]
+    back-slot: 22
+    saved-lore:
+      - "&7Items Stored: &f%items% &7/ 41 slots"
+      - "&aLeft-Click: &fEquip this loadout"
+      - "&eRight-Click: &fOverwrite with current gear"
+      - "&cShift-Right-Click: &fDelete preset"
+    empty-lore:
+      - "&7Empty preset slot."
+      - "&eRight-Click: &fSave current 41-slot gear here"
+  admin:
+    title: "&8OmniAscension - Admin Controls"
+    size: 36
+    modules:
+      insignia:
+        slot: 10
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&6Module: Insignia"
+        lore:
+          - "&7State: %state%"
+          - "&eClick to toggle"
+      blood-pacts:
+        slot: 11
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&cModule: Blood Pacts"
+        lore:
+          - "&7State: %state%"
+          - "&eClick to toggle"
+      relics:
+        slot: 12
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&bModule: Active Relics"
+        lore:
+          - "&7State: %state%"
+          - "&eClick to toggle"
+      stat-tomes:
+        slot: 14
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&aModule: Stat Tomes"
+        lore:
+          - "&7State: %state%"
+          - "&eClick to toggle"
+      loadouts:
+        slot: 15
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&eModule: Loadouts"
+        lore:
+          - "&7State: %state%"
+          - "&eClick to toggle"
+    buttons:
+      grant-relic:
+        slot: 20
+        material: "FEATHER"
+        name: "&bGrant Demo Relic"
+        lore:
+          - "&7Receive the configured demo relic item."
+      grant-tome:
+        slot: 21
+        material: "ENCHANTED_BOOK"
+        name: "&aGrant Demo Stat Tome"
+        lore:
+          - "&7Receive the configured demo stat tome."
+      unlock-insignia:
+        slot: 22
+        material: "NETHER_STAR"
+        name: "&6Unlock All Insignia"
+        lore:
+          - "&7Unlock every insignia for yourself for testing."
+      reload:
+        slot: 24
+        material: "REPEATER"
+        name: "&eReload Configuration"
+        lore:
+          - "&7Reload config.yml and refresh attributes."
+      back:
+        slot: 31
+        material: "ARROW"
+        name: "&fBack to Hub"
+        lore:
+          - "&7Return to the Character Build Hub."
+
+messages:
+  prefix: "&8[&6OmniAscension&8] &r"
+  player-only: "&cThis command can only be used by a player."
+  no-permission: "&cYou do not have permission to do that."
+  player-offline: "&cPlayer &f%player% &cis not online."
+  module-disabled: "&cModule &f%module% &cis currently disabled."
+  unknown-module: "&cUnknown module: &f%module%"
+  module-toggled: "&7Module &f%module% &7is now %state%&7."
+  reloaded: "&aConfiguration reloaded and player attributes refreshed."
+  version-info: "&7Running &fOmniAscension v%current%&7. Update status: &f%status%&7."
+  update-available: "&eA new version is available: &f%latest% &7(current: &f%current%&7)."
+  insignia-unlocked: "&aUnlocked insignia: &f%name%&a!"
+  insignia-equipped: "&aEquipped insignia: &f%name%&a."
+  insignia-unequipped: "&eUnequipped insignia: &f%name%&e."
+  insignia-slots-full: "&cAll &f%max% &cinsignia slots are full. Unequip one first."
+  insignia-locked: "&cYou have not unlocked &f%name% &cyet."
+  insignia-unknown: "&cUnknown insignia: &f%id%"
+  insignia-admin-unlocked: "&aUnlocked &f%target% &afor &f%player%&a."
+  pact-bound: "&cBound Blood Pact: &f%name%&c."
+  pact-revoked: "&aYour Blood Pact has been revoked."
+  pact-none: "&7You do not have an active Blood Pact."
+  pact-cooldown: "&cYou must wait &f%seconds%s &cbefore changing pacts."
+  relic-activated: "&bActivated &f%name% &7(&f%charges%&7/&f%max%&7 charges left)."
+  relic-empty: "&c%name% &chas no charges remaining. Defeat mobs to recharge."
+  relic-cooldown: "&c%name% &cis on cooldown (&f%seconds%s&c)."
+  relic-given: "&aGranted relic &f%name% &ato &f%player%&a."
+  relic-unknown: "&cUnknown relic: &f%id%"
+  tome-consumed: "&aConsumed &f%name%&a! Total &f%stat% &abonus: &f+%total%&7/&f+%cap%&a."
+  tome-capped: "&cYour &f%stat% &ctome bonus is already at the cap (&f+%cap%&c)."
+  tome-given: "&aGranted stat tome &f%name% &ato &f%player%&a."
+  tome-unknown: "&cUnknown stat tome: &f%id%"
+  loadout-saved: "&aSaved current 41-slot gear to &f%slot%&a."
+  loadout-equipped: "&aEquipped gear preset &f%slot%&a."
+  loadout-deleted: "&eDeleted gear preset &f%slot%&e."
+  loadout-empty: "&cPreset &f%slot% &cis empty. Right-click to save your current gear."
+  loadout-combat-locked: "&cCannot swap loadouts while in combat (&f%seconds%s &cremaining)."
+  loadout-cooldown: "&cLoadout swap is on cooldown (&f%seconds%s&c)."

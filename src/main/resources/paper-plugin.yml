@@ -1,0 +1,31 @@
+name: OmniAscension
+version: ${version}
+main: com.salyvn.omniascension.OmniAscensionPlugin
+bootstrapper: com.salyvn.omniascension.OmniAscensionBootstrap
+api-version: "1.21"
+author: SalyVn
+description: Paper and Folia 1.21+ character build and artifact suite uniting insignia slots, blood pacts, active relics, consumable stat tomes, and lossless gear loadouts.
+folia-supported: true
+
+dependencies:
+  server:
+    MMOItems:
+      load: BEFORE
+      required: false
+    MythicLib:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+
+permissions:
+  omniascension.use:
+    description: Access /ascension character build hub and player modules
+    default: true
+  omniascension.admin:
+    description: Access /ascension admin controls, grants, unlocks, toggles, and reloads
+    default: op
